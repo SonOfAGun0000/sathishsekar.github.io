@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Contact – Sathish Sekar</title>
+<title>Contact — Sathish Sekar | Full-Stack Development &amp; Automation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sathish Sekar is a UI/UX and Web Developer from Coimbatore who builds clean, fast, and user-friendly websites for small businesses.">
-<meta name="keywords" content="Sathish Sekar, UI/UX Designer, Web Developer, Portfolio, Frontend Developer, User Experience, User Interface, Web Design">
+<meta name="description" content="Discuss a website, web application, automation workflow or design project with Sathish Sekar, Full-Stack Web Developer &amp; Business Automation Specialist.">
+<meta name="keywords" content="Sathish Sekar, Full-Stack Web Developer, Business Automation Specialist, Web Applications, ERP Integration, Windows Automation, UI/UX, Coimbatore">
 <meta name="author" content="Sathish Sekar">
 
 <link rel="manifest" href="site.webmanifest">
@@ -27,12 +27,14 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Sathish C – Web Developer in Coimbatore",
-  "url": "https://sonofagun0000.github.io/sathishsekar.github.io/",
+  "name": "Contact — Sathish Sekar",
+  "url": "https://sonofagun0000.github.io/sathishsekar.github.io/contact.html",
   "about": {
     "@type": "Person",
-    "name": "Sathish C"
-  }
+    "name": "Sathish C",
+    "jobTitle": "Full-Stack Web Developer & Business Automation Specialist"
+  },
+  "description": "Discuss a website, web application, automation workflow or design project with Sathish Sekar, Full-Stack Web Developer & Business Automation Specialist."
 }
 </script>
 
@@ -41,55 +43,43 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sathish C – Web Developer in Coimbatore">
-<meta property="og:description" content="Professional UI/UX and Web Developer in Coimbatore building ethical, high-performance websites.">
+<meta property="og:title" content="Contact — Sathish Sekar">
+<meta property="og:description" content="Discuss a website, web application, automation workflow or design project with Sathish Sekar, Full-Stack Web Developer &amp; Business Automation Specialist.">
 <meta property="og:image" content="https://sonofagun0000.github.io/sathishsekar.github.io/images/sathishsekarphoto.webp">
-<meta property="og:url" content="https://sonofagun0000.github.io/sathishsekar.github.io/">
+<meta property="og:url" content="https://sonofagun0000.github.io/sathishsekar.github.io/contact.html">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sathish C – Web Developer in Coimbatore">
-<meta name="twitter:description" content="Professional UI/UX and Web Developer in Coimbatore.">
+<meta name="twitter:title" content="Contact — Sathish Sekar">
+<meta name="twitter:description" content="Discuss a website, web application, automation workflow or design project with Sathish Sekar, Full-Stack Web Developer &amp; Business Automation Specialist.">
 <meta name="twitter:image" content="https://sonofagun0000.github.io/sathishsekar.github.io/images/sathishsekarphoto.webp">
 
 <link rel="canonical" href="https://sonofagun0000.github.io/sathishsekar.github.io/contact.html">
 
 <!-- -------------------------------------CSS---------------------------------- -->
- <style>
-  .header {
-    text-align: center;
-    padding: 100px 20px 40px 20px;
-  }
-  .header h1 {
-    font-size: 48px;
-    margin-bottom: 20px;
-  }
-  .header p {
-    font-size: 20px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
- </style>
+
 <!-- ----------------------------------End of CSS------------------------------ -->
 
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
-<nav>
+<nav aria-label="Primary navigation">
  <a href="index.html" class="Logo">
-  <img src="./images/favicon.ico" alt="Sathish C Logo" style="height:40px; width:auto;"> 
-  <strong style="font-size: 32px;">Sathish C</strong>
+  <img src="./images/favicon.ico" alt="Sathish C Logo" width="25" height="32">
+  <strong>Sathish C</strong>
  </a>
  <div class="nav_links">
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="projects.html">Projects</a>
-  <a href="#" style="text-decoration: overline 5px var(--cream); font-size: 26px; font-family: 'Crimson Pro', serif">Contact</a>
+  <a href="#" aria-current="page">Contact</a>
   <a href="resume.html">Resume</a>
  </div>
 </nav>
+<main id="main-content" tabindex="-1">
 
-<section id="contact reveal" class="header">
+<section id="contact" class="contact-header">
  <h1>Let’s Connect!!!</h1>
  <p>
  Whether you have an idea, a project, or just want to say hi — I’m always open to conversations.
@@ -100,18 +90,24 @@
 <section class="contact-wrap">
 
 <form class="form-box reveal" id="contactForm"
-      action="https://formsubmit.co/sathishsekar0000@gmail.com"
-      method="POST" target="_blank">
-  <h3>Hey...<br>Drop me a Message...</h3>
+      action="https://formspree.io/f/xrpkyezw"
+      method="POST">
+  <h2>Hey...<br>Drop me a Message...</h2>
 
-  <input class="glow" type="text" name="name" placeholder="Full Name" required>
-  <input class="glow" type="email" name="email" placeholder="Email Address" required>
-  <textarea class="glow" name="message" placeholder="Your Message" required></textarea>
+  <label for="contact-name">Full Name</label>
+  <input id="contact-name" autocomplete="name" type="text" name="name" placeholder="Full Name" required>
+  <label for="contact-email">Email Address</label>
+  <input id="contact-email" autocomplete="email" type="email" name="email" placeholder="Email Address" required>
+  <label for="contact-phone">Phone / WhatsApp Number (Optional)</label>
+  <input id="contact-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" pattern="(?=(?:\D*\d){7,15}\D*$)\+?[0-9\(\) .\-]+" title="Use 7–15 digits. A leading +, spaces, parentheses, dots and hyphens are allowed.">
+  <label for="contact-message">Your Message</label>
+  <textarea id="contact-message" name="message" placeholder="Your Message" required></textarea>
 
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="subject" value="Portfolio contact message">
 
   <button class="glow" type="submit">Submit</button>
+  <p id="contact-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
 
 </form>
 
@@ -119,7 +115,7 @@
  <div class="info reveal">
   <h2>Contact Info</h2>
   <div><a href="mailto:sathishsekar0000@gmail.com?subject=Hello%20about%20the%20portfolio!&body=Hi" target="_blank">📧 Email: sathishsekar0000@gmail.com</a></div>
-  <div><a href="tel:+918807678247" target="_blank">📍 Location: Coimbatore, Tamil Nadu, India</a></div>
+  <div><a href="https://maps.app.goo.gl/EfvPv3VJvpgmq3gm9" target="_blank">📍 Location: Coimbatore, Tamil Nadu, India</a></div>
   <div><a href="tel:+918807678247" target="_blank">📞 Phone: +91 88076 78247</a></div>
  </div>
 
@@ -127,20 +123,21 @@
 
 <section class="social reveal">
  <h2>Social Links</h2>
- <a href="https://www.linkedin.com/in/sathish-sekar-48533a27b/" target="_blank"><span class="line-md--linkedin"></span></a>
- <a href="https://github.com/SonOfAGun0000" target="_blank"><span class="line-md--github-twotone"></span></a>
- <a href="https://www.instagram.com/its_me_son_of_a_gun/" target="_blank"><span class="line-md--instagram"></span></a>
+ <a href="https://www.linkedin.com/in/sathish-sekar-48533a27b/" target="_blank" aria-label="LinkedIn"><span class="line-md--linkedin" aria-hidden="true"></span></a>
+ <a href="https://github.com/SonOfAGun0000" target="_blank" aria-label="GitHub"><span class="line-md--github-twotone" aria-hidden="true"></span></a>
+ <a href="https://www.instagram.com/its_me_son_of_a_gun/" target="_blank" aria-label="Instagram"><span class="line-md--instagram" aria-hidden="true"></span></a>
 </section>
 
+</main>
 <footer class="site-footer">
   <div class="footer-wrap">
     <div class="footer-info">
-      <h1>Sathish Sekar</h1>
-      <p>UI/UX & Web Developer from Coimbatore.</p>
+      <h2>Sathish Sekar</h2>
+      <p>Full-Stack Web Developer &amp; Business Automation Specialist.<br>Based in Coimbatore.</p>
     </div>
 
     <div>
-      <h4>Quick Links</h4>
+      <h3>Quick Links</h3>
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="projects.html">Projects</a>
@@ -150,14 +147,14 @@
     </div>
 
     <div>
-      <h4>Contact</h4>
+      <h3>Contact</h3>
       <a href="mailto:sathishsekar0000@gmail.com?subject=Hello%20about%20the%20portfolio!&body=Hi">📧 sathishsekar0000@gmail.com</a>
       <a href="tel:+918807678247">📞 +91 88076 78247</a>
-      <a href="https://www.google.com/maps/place/Coimbatore,+Tamil+Nadu/" target="_blank">📍 Coimbatore, Tamil Nadu - 641025 </a>
+      <a href="https://maps.app.goo.gl/EfvPv3VJvpgmq3gm9" target="_blank">📍 Coimbatore, Tamil Nadu - 641025 </a>
     </div>
 
     <div>
-      <h4>Social</h4>
+      <h3>Social</h3>
       <a href="https://www.linkedin.com/in/sathish-sekar-48533a27b/" target="_blank">LinkedIn</a>
       <a href="https://github.com/SonOfAGun0000" target="_blank">GitHub</a>
       <a href="https://www.instagram.com/its_me_son_of_a_gun/" target="_blank">Instagram</a>
@@ -168,7 +165,7 @@
   </div>
 </footer>
 <!-- whatsapp float -->
-<a href="https://wa.me/918807678247?text=Hello%20Sathish,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20project."
+<a href="https://wa.me/918807678247?text=Hello+Sathish%2C+I+visited+your+portfolio+and+would+like+to+discuss+a+website%2C+application%2C+automation+or+design+project."
    class="whatsapp-float"
    target="_blank"
    aria-label="Chat on WhatsApp">
@@ -177,38 +174,17 @@
 </a>
 
 <!-- Page The Transition Loader System -->
-<div class="page-loader" id="loader">
-  <img src="images/Favicon.png" alt="Loading">
+<div class="page-loader" id="loader" aria-hidden="true">
+  <img src="images/Favicon.png" alt="Loading" width="77" height="100" loading="lazy">
 </div>
 
 <!-- ----------------------------------------Scripts JS------------------------------------------ -->
 <script src="JS/main.js"></script>
+<script src="JS/contact.js"></script>
 
-<!-- animation JS
-<script>
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("active");
-    }
-  });
-});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-</script> -->
 
-<!-- Page The Transition Loader System JS
-<script>
-document.querySelectorAll("a[href]").forEach(link=>{
-  if(link.href.includes(location.hostname)){
-    link.addEventListener("click",e=>{
-      e.preventDefault();
-      document.getElementById("loader").classList.add("active");
-      setTimeout(()=>location.href=link.href,300);
-    });
-  }
-});
-</script> -->
+
 
 </body>
 </html>

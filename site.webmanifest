@@ -1,11 +1,11 @@
 {
-  "name": "Sathish — UI/UX Developer Portfolio",
+  "name": "Sathish Sekar — Full-Stack Development & Business Automation",
   "short_name": "Sathish's Portfolio",
-  "start_url": "/index.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#fbf4d7",
   "theme_color": "#7b1717",
-  "description": "Sathish Sekar – UI/UX Developer portfolio and services",
+  "description": "Full-stack web development, business automation and visual design portfolio by Sathish Sekar.",
   "icons": [
     {
       "src": "images/icon-192.png",

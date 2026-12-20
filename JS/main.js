@@ -1,76 +1,74 @@
-// IntersectionObserver reveal animation JS
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("active");
-    }
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+ const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+   if (!entry.isIntersecting) return;
+   entry.target.classList.remove('reveal-pending');
+   entry.target.classList.add('active');
+   observer.unobserve(entry.target);
   });
-});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-// End of IntersectionObserver reveal animation JS
-//-------------------------------------------------------------------------------------------
+ });
+ reveals.forEach(el => { el.classList.add('reveal-pending'); observer.observe(el); });
+}
+// Keyboard users must never focus content that is still waiting to reveal.
+document.addEventListener('focusin', event => event.target.closest('.reveal')?.classList.remove('reveal-pending'));
 
-// Page-loader/link interceptor
-// The Page Transition Loader System JS
-document.querySelectorAll('a[href]').forEach(link=>{
-  const href = link.getAttribute('href');
-  if(!href) return;
-  // Skip anchors, mailto, tel, external links, and javascript:
-  if(href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
-  const isInternal = link.hostname === location.hostname;
-  if(isInternal){
-    link.addEventListener('click', e=>{
-      if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // allow new tab / modifiers
-      e.preventDefault();
-      document.getElementById('loader').classList.add('active');
-      setTimeout(()=> location.href = link.href, 300);
-    });
+const loader = document.getElementById('loader');
+document.querySelectorAll('a[href]').forEach(link => {
+ const href = link.getAttribute('href');
+ if (!href || href.startsWith('#') || link.origin !== location.origin || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+ link.addEventListener('click', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || !loader || reducedMotion.matches) return;
+  event.preventDefault();
+  loader.classList.add('active');
+  const delay = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--duration-page')) || 180;
+  setTimeout(() => { location.href = link.href; }, delay);
+ });
+});
+window.addEventListener('pageshow', () => loader?.classList.remove('active'));
+
+const popup = document.getElementById('popup');
+let popupTrigger;
+let previousOverflow;
+let inertSiblings = [];
+function openPopup(service) {
+ const serviceName = document.getElementById('serviceName');
+ const waLink = document.getElementById('waLink');
+ if (!popup || !serviceName || !waLink) return;
+ popupTrigger = document.activeElement;
+ previousOverflow = document.body.style.overflow;
+ serviceName.textContent = service;
+ waLink.href = 'https://wa.me/918807678247?text=Hi Sathish, I’m interested in your ' + encodeURIComponent(service) + ' service.';
+ popup.style.display = 'flex';
+ // Inert the dialog’s siblings at each level, without disabling its ancestor main.
+ for (let node = popup; node.parentElement && node !== document.body; node = node.parentElement) {
+  for (const sibling of node.parentElement.children) {
+   if (sibling !== node && sibling.tagName !== 'SCRIPT') {
+    inertSiblings.push([sibling, sibling.inert]);
+    sibling.inert = true;
+   }
   }
-});
-// Fix infinite loader on browser back button (bfcache)
-window.addEventListener("pageshow", function(event){
-  if(event.persisted){
-    const loader = document.getElementById("loader");
-    if(loader) loader.classList.remove("active");
-  }
-});
-
-// End of Page-loader/link interceptor
-//-------------------------------------------------------------------------------------------
-
-// Popup form JS (SAFE VERSION)
-function openPopup(service){
-  const popup = document.getElementById("popup");
-  const serviceName = document.getElementById("serviceName");
-  const waLink = document.getElementById("waLink");
-
-  if(!popup || !serviceName || !waLink) return;
-
-  serviceName.innerText = service;
-  waLink.href =
-   "https://wa.me/918807678247?text=Hi Sathish, I’m interested in your " + encodeURIComponent(service) + " service.";
-  popup.style.display="flex";
+ }
+ document.body.style.overflow = 'hidden';
+ popup.querySelector('button').focus();
 }
-
-const popup = document.getElementById("popup");
-if(popup){
-  popup.addEventListener("click", e=>{
-    if(e.target.id==="popup") popup.style.display="none";
-  });
+function closePopup() {
+ if (!popup || popup.style.display !== 'flex') return;
+ popup.style.display = 'none';
+ inertSiblings.forEach(([el, wasInert]) => { el.inert = wasInert; });
+ inertSiblings = [];
+ document.body.style.overflow = previousOverflow;
+ if (popupTrigger?.isConnected) popupTrigger.focus();
 }
-
-// End of Popup form JS
-//-------------------------------------------------------------------------------------------
-
-
-// Resume download JS
-function forceDownload(){
-  const a = document.createElement("a");
-  a.href = "files/Sathish-Sekar-Resume.pdf";
-  a.setAttribute("download","Sathish-Sekar-Resume.pdf");
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+if (popup) {
+ popup.addEventListener('click', event => { if (event.target === popup) closePopup(); });
+ popup.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { event.preventDefault(); closePopup(); }
+  if (event.key !== 'Tab') return;
+  const controls = popup.querySelectorAll('button, a[href]');
+  const first = controls[0], last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+ });
 }
-// End of Resume download JS
-//-------------------------------------------------------------------------------------------
